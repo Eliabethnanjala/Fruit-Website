@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Fruit Market - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-apple-alt"></i>
+                <h1>Fresh Fruit Market</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#products" class="nav-link">Products</a></li>
+                    <li><a href="#about" class="nav-link">About Us</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" onclick="openCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="section home-section">
+        <div class="hero">
+            <div class="hero-content">
+                <h2>Fresh & Organic Fruits</h2>
+                <p>Delivering the freshest fruits directly from Kenyan farms to your doorstep</p>
+                <button class="cta-button" onclick="scrollToSection('products')">Shop Now</button>
+            </div>
+        </div>
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-leaf"></i>
+                <h3>100% Organic</h3>
+                <p>All our fruits are organically grown</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-truck"></i>
+                <h3>Fast Delivery</h3>
+                <p>Same day delivery in Nairobi</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-heart"></i>
+                <h3>Fresh Quality</h3>
+                <p>Hand-picked for maximum freshness</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section products-section">
+        <div class="container">
+            <h2>Our Fresh Fruits</h2>
+            <div class="filters">
+                <input type="text" id="search" placeholder="Search fruits..." class="search-input" onkeyup="filterProducts()">
+                <select id="category-filter" class="filter-select" onchange="filterProducts()">
+                    <option value="all">All Categories</option>
+                    <option value="citrus">Citrus</option>
+                    <option value="tropical">Tropical</option>
+                    <option value="berries">Berries</option>
+                    <option value="stone">Stone Fruits</option>
+                </select>
+                <select id="price-filter" class="filter-select" onchange="filterProducts()">
+                    <option value="all">All Prices</option>
+                    <option value="low">Under KSh 50</option>
+                    <option value="medium">KSh 50 - 100</option>
+                    <option value="high">Above KSh 100</option>
+                </select>
+            </div>
+            <div id="products-grid" class="products-grid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <h2>About Fresh Fruit Market</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Mission</h3>
+                    <p>To provide fresh, organic fruits and educate people on healthy eating habits. We work directly with local farmers to ensure the highest quality produce reaches your table.</p>
+                    
+                    <h3>Why Choose Us?</h3>
+                    <ul>
+                        <li>Direct from farm partnerships</li>
+                        <li>Rigorous quality control</li>
+                        <li>Sustainable farming practices</li>
+                        <li>Supporting local communities</li>
+                    </ul>
+                    
+                    <h3>Our Target</h3>
+                    <p>Health-conscious individuals, families, and institutions across Kenya who value quality and freshness.</p>
+                </div>
+                <div class="about-image">
+                    <img src="pexels-pixabay-36736.jpg" alt="Fresh fruits" class="about-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@freshfruit.co.ke</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+254 702 590 668</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Nairobi, Kenya</span>
+                    </div>
+                </div>
+                <form id="contact-form" class="contact-form" onsubmit="submitContactForm(event)">
+                    <h3>Send us a Message</h3>
+                    <input type="text" id="name" placeholder="Your Name" required>
+                    <input type="email" id="email" placeholder="Your Email" required>
+                    <input type="text" id="subject" placeholder="Subject" required>
+                    <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2>Shopping Cart</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">
+                <h3>Total: KSh <span id="cart-total">0</span></h3>
+            </div>
+            <div class="cart-actions">
+                <button id="clear-cart" class="btn-secondary" onclick="clearCart()">Clear Cart</button>
+                <button id="checkout" class="btn-primary" onclick="checkout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Fresh Fruit Market</h3>
+                    <p>Your trusted source for fresh, organic fruits in Kenya.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Fresh Fruit Market. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
